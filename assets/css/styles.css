@@ -1,0 +1,487 @@
+/* =========================================================================
+  1. VARIABLES DE COLOR Y MEDIDAS (TOCA AQUÍ PARA CAMBIAR TONOS GLOBALES)
+   ========================================================================= */
+:root {
+  /* Fondos y bordes cuadriculados */
+  --bg-pagina: #f1f5f9;          /* Gris azulado muy claro para el fondo */
+  --bg-panel: #ffffff;           /* Blanco puro para las cajas */
+  --bg-cabecera-panel: #0f172a;  /* Azul marino oscuro para barras superiores */
+  --borde-fuerte: #1e3a8a;       /* Azul rey oscuro para bordes estructurales */
+  --borde-suave: #cbd5e1;        /* Gris azulado para divisiones internas */
+
+  /* Paleta Principal: Azules, Celeste y Rojo */
+  --azul-primario: #1d4ed8;      /* Azul intenso */
+  --azul-oscuro: #0f172a;        /* Azul marino casi negro (texto y headers) */
+  --celeste-acento: #0284c7;     /* Celeste técnico fuerte (legible sobre blanco) */
+  --celeste-claro: #e0f2fe;      /* Fondo celeste suave para etiquetas */
+  --rojo-acento: #dc2626;        /* Rojo alerta / botón principal */
+  --rojo-hover: #b91c1c;         /* Rojo más oscuro al pasar el mouse */
+  --rojo-claro: #fee2e2;         /* Fondo rojo suave para etiquetas */
+
+  /* Textos */
+  --texto-principal: #0f172a;
+  --texto-secundario: #334155;
+
+  /* Tipografías del sistema (rápidas y técnicas) */
+  --fuente-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-mono: "Consolas", "JetBrains Mono", "Courier New", monospace;
+}
+
+/* =========================================================================
+  2. RESETEO Y ESTRUCTURA BASE (NO TOCAR SALVO QUE CAMBIES EL ANCHO)
+   ========================================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-pagina);
+  color: var(--texto-principal);
+  font-family: var(--fuente-sans);
+  line-height: 1.5;
+  /* Cuadrícula técnica sutil de fondo */
+  background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+                    linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.main-grid {
+  padding-top: 32px;
+  padding-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* =========================================================================
+  3. COMPONENTE MAESTRO: PANEL CUADRICULADO (.panel)
+  Define el estilo "caja de ingeniería" de toda la página.
+   ========================================================================= */
+.panel {
+  background-color: var(--bg-panel);
+  border: 2px solid var(--azul-oscuro);
+  /* Sombra dura deslocada en azul marino (estética cuadriculada sin curvas blandas) */
+  box-shadow: 4px 4px 0px var(--azul-oscuro);
+}
+
+.panel-header {
+  background-color: var(--bg-cabecera-panel);
+  color: #ffffff;
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 2px solid var(--azul-oscuro);
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* =========================================================================
+  4. ZONA 1: BARRA SUPERIOR DE NAVEGACIÓN (HEADER)
+   ========================================================================= */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--azul-oscuro);
+  color: #ffffff;
+  border-bottom: 3px solid var(--rojo-acento);
+}
+
+.header-grid {
+  height: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-family: var(--fuente-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #38bdf8; /* Celeste brillante */
+  display: inline-block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-family: var(--fuente-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  border-color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.15);
+}
+
+/* =========================================================================
+  5. ZONA 2: HERO Y BOTONES DE ACCIÓN
+   ========================================================================= */
+.hero-body {
+  padding: 28px 24px;
+}
+
+.hero-body h1 {
+  font-size: 1.85rem;
+  line-height: 1.2;
+  color: var(--azul-oscuro);
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+
+.hero-body p {
+  color: var(--texto-secundario);
+  font-size: 1rem;
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  font-family: var(--fuente-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--azul-oscuro);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+}
+
+.btn-rojo {
+  background-color: var(--rojo-acento);
+  color: #ffffff;
+  box-shadow: 3px 3px 0px var(--azul-oscuro);
+}
+
+.btn-rojo:hover {
+  background-color: var(--rojo-hover);
+}
+
+.btn-azul {
+  background-color: var(--azul-primario);
+  color: #ffffff;
+  box-shadow: 3px 3px 0px var(--azul-oscuro);
+}
+
+.btn-borde {
+  background-color: #ffffff;
+  color: var(--azul-oscuro);
+  box-shadow: 3px 3px 0px var(--celeste-acento);
+}
+
+/* =========================================================================
+  6. TÍTULOS DE SECCIÓN Y ETIQUETAS (CORTE VISUAL DE BLOQUE)
+   ========================================================================= */
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 22px; /* Antes era 16px: separa el título de sus tarjetas */
+}
+
+.section-title-bar {
+  background-color: var(--azul-oscuro);
+  color: #ffffff;
+  border: 2px solid var(--azul-oscuro);
+  border-left: 8px solid var(--rojo-acento);
+  box-shadow: 4px 4px 0px var(--celeste-acento);
+  padding: 14px 18px;
+  margin-top: 12px;
+  margin-bottom: 4px; /* Espacio extra para compensar la sombra dura de 4px */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.section-title-bar {
+  background-color: var(--azul-oscuro);
+  color: #ffffff;
+  border: 2px solid var(--azul-oscuro);
+  border-left: 8px solid var(--rojo-acento);
+  box-shadow: 4px 4px 0px var(--celeste-acento);
+  padding: 14px 18px;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.section-title-bar h2 {
+  font-family: var(--fuente-mono);
+  font-size: 1.15rem;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  
+}
+
+.section-title-bar .subtitle {
+  font-size: 0.85rem;
+  color: #7dd3fc; /* Celeste claro de alto contraste sobre el azul marino */
+  font-weight: 500;
+}
+
+/* =========================================================================
+  7. ZONA 3: CUADRÍCULA DE PROYECTOS (2 COLUMNAS EN PC, 1 EN MÓVIL)
+   ========================================================================= */
+/* Cuadrícula de 2 columnas reales usando 4 pistas para permitir centrado exacto */
+.cards-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Cada tarjeta normal ocupa 2 de las 4 pistas (es decir, mitad de pantalla) */
+.cards-grid-2 > .panel {
+  grid-column: span 2;
+}
+
+/* Si el total de tarjetas es impar, la última se ubica del riel 2 al 4 (al medio exacto) */
+.cards-grid-2 > .panel:last-child:nth-child(odd) {
+  grid-column: 2 / 4;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-body h3 {
+  font-size: 1.15rem;
+  color: var(--azul-oscuro);
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+/* Lista STAR (Problema / Solución / Impacto) */
+.star-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+.star-list li {
+  padding-left: 12px;
+  border-left: 3px solid var(--celeste-acento);
+}
+
+.star-list strong {
+  color: var(--azul-oscuro);
+}
+
+.card-footer {
+  padding: 14px 20px;
+  background-color: #f8fafc;
+  border-top: 2px solid var(--borde-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--celeste-claro);
+  color: var(--azul-oscuro);
+  border: 1px solid var(--celeste-acento);
+  padding: 2px 8px;
+}
+
+.card-links {
+  display: flex;
+  gap: 16px;
+  font-family: var(--fuente-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.link-rojo {
+  color: var(--rojo-acento);
+  text-decoration: none;
+}
+
+.link-rojo:hover {
+  text-decoration: underline;
+}
+
+.link-azul {
+  color: var(--azul-primario);
+  text-decoration: none;
+}
+
+.link-azul:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================================
+  8. ZONA 4 Y 5: EXPERIENCIA Y MATRIZ DE STACK (3 COLUMNAS)
+   ========================================================================= */
+.exp-body {
+  padding: 20px;
+}
+
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stack-box p {
+  padding: 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+}
+
+/* Tarjetas compactas de Certificados */
+.cert-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cert-body h3 {
+  font-size: 1.05rem;
+  color: var(--azul-oscuro);
+  font-weight: 700;
+}
+
+.cert-id {
+  font-family: var(--fuente-mono);
+  font-size: 0.8rem;
+  color: var(--texto-secundario);
+}
+
+/* =========================================================================
+  9. ZONA 6: FOOTER, LISTA DE REFERENCIAS Y ADAPTABILIDAD MÓVIL
+   ========================================================================= */
+.footer-bar {
+  background-color: var(--azul-oscuro);
+  color: #cbd5e1;
+  border-top: 3px solid var(--celeste-acento);
+  padding: 24px 0;
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.footer-refs-box {
+  padding-top: 16px;
+}
+
+.refs-title {
+  color: #38bdf8; /* Celeste técnico */
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.refs-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.refs-list li {
+  padding-left: 12px;
+  border-left: 2px solid var(--rojo-acento);
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.refs-list a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.refs-list a:hover {
+  color: #38bdf8;
+  text-decoration: underline;
+}
+
+/* Ajuste automático para celulares y pantallas pequeñas */
+@media (max-width: 768px) {
+  .cards-grid-2,
+  .cards-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Resetea el centrado en móvil para que ocupe el 100% */
+  .cards-grid-2 > .panel,
+  .cards-grid-2 > .panel:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .hero-name {
+    font-size: 1.65rem;
+  }
+}
